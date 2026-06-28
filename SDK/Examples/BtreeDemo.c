@@ -468,9 +468,9 @@ void main(long argc, char **argv)
     DemoDebugPtr("SysBase", (APTR)SysBase);
     DemoDebugPtr("BtreeBase (before open)", BtreeBase);
 
-    BtreeBase = OpenLibrary(BTREE_LIBRARY_NAME, 53);
+    BtreeBase = OpenLibrary(BTREE_LIBRARY_NAME, 43);
     if (BtreeBase == NULL) {
-        printf("FATAL: cannot open %s (version 53)\n", BTREE_LIBRARY_NAME);
+        printf("FATAL: cannot open %s (version 43)\n", BTREE_LIBRARY_NAME);
         exit(20);
     }
     printf("Opened %s v%ld.%ld\n",
