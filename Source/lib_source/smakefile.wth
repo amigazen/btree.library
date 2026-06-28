@@ -1,0 +1,10 @@
+FROM     StartUp.o
+         LibInit.o
+         BtreeFuncs.o
+         btree_tree.o
+         btree_avl.o
+         btree_rb.o
+LIB      LIB:sc.lib LIB:amiga.lib
+SC SD ND
+NODEBUG
+TO       btree.library

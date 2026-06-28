@@ -1,0 +1,23 @@
+** $VER: btree.fd 53.0 (24.6.2026)
+##base _BtreeBase
+##bias 30
+##public
+CreateTree(type, argArray)(D0, A0)
+DeleteTree(tree)(A0)
+InsertTreeNode(tree, key, data)(A0, A1, A2)
+DeleteTreeNode(tree, node)(A0, A1)
+GetTreeNodeKey(tree, node)(A0, A1)
+GetTreeNodeData(tree, node)(A0, A1)
+SuccTreeNode(tree, node)(A0, A1)
+PredTreeNode(tree, node)(A0, A1)
+MinTreeNode(tree)(A0)
+MaxTreeNode(tree)(A0)
+FindTreeNodeByKey(tree, key)(A0, A1)
+FindTreeNodeByData(tree, data)(A0, A1)
+ForTreeNodes(tree, nodeFunc, userData)(A0, A1, A2)
+EnumTreeNodes(tree, lowKey, highKey, nodeFunc, userData)(A0, A1, A2, A3, A4)
+GetTreeSize(tree)(A0)
+GetTreeHeight(tree)(A0)
+FlushTree(tree)(A0)
+SetTreeNodeData(tree, node, newData)(A0, A1, A2)
+##end

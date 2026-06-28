@@ -1,0 +1,30 @@
+#
+# SDK/Examples/smakefile - build BtreeDemo (btree.library API walkthrough)
+#
+# Prerequisite: smake install + smake headers in Source/lib_source
+#
+
+CC      = sc
+LD      = slink
+RM      = delete force quiet
+
+TARGET  = BtreeDemo
+
+all: $(TARGET)
+
+rebuild: clean all
+
+$(TARGET): sc:lib/c.o BtreeDemo.o libbases.o smakefile.wth
+	$(LD) WITH smakefile.wth
+
+BtreeDemo.o: BtreeDemo.c
+	$(CC) BtreeDemo.c to BtreeDemo.o
+
+libbases.o: libbases.c
+	$(CC) libbases.c to libbases.o
+
+clean:
+	-$(RM) BtreeDemo.o
+	-$(RM) libbases.o
+	-$(RM) $(TARGET)
+	-$(RM) $(TARGET).info

@@ -1,0 +1,57 @@
+#
+# Source/lib_source/smakefile - btree.library (CLib39x)
+#
+
+CC      = sc
+LD      = slink
+RM      = delete force quiet
+
+TARGET  = btree.library
+BUILD_H = private/bt_build.h
+
+OBJS    = StartUp.o LibInit.o BtreeFuncs.o btree_tree.o btree_avl.o btree_rb.o
+
+all: $(TARGET)
+
+rebuild: clean all
+
+$(TARGET): $(OBJS) smakefile.wth $(BUILD_H)
+	$(LD) WITH smakefile.wth WITH LIB:utillib.with
+
+StartUp.o: StartUp.c $(BUILD_H) BtreeFuncs.h private/btreebase.h
+	$(CC) StartUp.c
+
+LibInit.o: LibInit.c $(BUILD_H) private/btreebase.h
+	$(CC) LibInit.c
+
+BtreeFuncs.o: BtreeFuncs.c BtreeFuncs.h private/bt_intern.h
+	$(CC) BtreeFuncs.c
+
+btree_tree.o: btree_tree.c private/bt_intern.h
+	$(CC) btree_tree.c
+
+btree_avl.o: btree_avl.c private/bt_intern.h
+	$(CC) btree_avl.c
+
+btree_rb.o: btree_rb.c private/bt_intern.h
+	$(CC) btree_rb.c
+
+release:
+	Copy $(TARGET) //SYS/Libs/$(TARGET)
+
+install:
+	Copy $(TARGET) LIBS:$(TARGET)
+	avail flush
+
+headers:
+	Copy clone /include/libraries/btree.h //SDK/Include_h/libraries/btree.h
+	Copy clone /include/btree/btree.h //SDK/Include_h/btree/btree.h
+	Copy clone /include/btree/btreebase.h //SDK/Include_h/btree/btreebase.h
+	Copy clone /include/proto/btree.h //SDK/Include_h/proto/btree.h
+	Copy clone /include/clib/btree_protos.h //SDK/Include_h/clib/btree_protos.h
+	Copy clone /include/pragmas/btree_pragmas.h //SDK/Include_h/pragmas/btree_pragmas.h
+
+clean:
+	-$(RM) \#?.o
+	-$(RM) $(TARGET)
+	-$(RM) $(TARGET).info

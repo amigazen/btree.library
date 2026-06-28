@@ -1,0 +1,9 @@
+TestBtreeLib : TestBtreeLib.o
+
+               SLINK
+               Copy TestBtreeLib //c
+               Delete TestBtreeLib.info
+
+TestBtreeLib.o : TestBtreeLib.c
+
+               SC TestBtreeLib.c
