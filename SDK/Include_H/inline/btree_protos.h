@@ -9,7 +9,7 @@
 */
 
 /*"btree.library" */
-/*--- functions in V53 or higher --- */
+/*--- functions in V43 or higher --- */
 
 /* Balanced binary tree library (AVL and red/black). */
 

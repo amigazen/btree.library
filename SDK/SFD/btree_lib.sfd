@@ -1,0 +1,33 @@
+==id $VER: btree_lib.sfd 43.0 (24.6.2026)
+*"btree.library"
+==base _BtreeBase
+==basetype struct Library *
+==libname btree.library
+==include <exec/types.h>
+==include <libraries/btree.h>
+==include <btree/btreebase.h>
+==bias 30
+==public
+==version 43
+*
+* Balanced binary tree library (AVL and red/black).
+*
+APTR CreateTree(ULONG type, const struct BTArgArray *argArray)(D0,A0)
+void DeleteTree(APTR tree)(A0)
+APTR InsertTreeNode(APTR tree, CONST_APTR key, CONST_APTR data)(A0,A1,A2)
+void DeleteTreeNode(APTR tree, APTR node)(A0,A1)
+APTR GetTreeNodeKey(CONST_APTR tree, CONST_APTR node)(A0,A1)
+APTR GetTreeNodeData(CONST_APTR tree, CONST_APTR node)(A0,A1)
+APTR SuccTreeNode(CONST_APTR tree, CONST_APTR node)(A0,A1)
+APTR PredTreeNode(CONST_APTR tree, CONST_APTR node)(A0,A1)
+APTR MinTreeNode(CONST_APTR tree)(A0)
+APTR MaxTreeNode(CONST_APTR tree)(A0)
+APTR FindTreeNodeByKey(CONST_APTR tree, CONST_APTR key)(A0,A1)
+APTR FindTreeNodeByData(CONST_APTR tree, CONST_APTR data)(A0,A1)
+ULONG ForTreeNodes(CONST_APTR tree, void (*nodeFunc)(APTR userData, CONST_APTR node), CONST_APTR userData)(A0,A1,A2)
+ULONG EnumTreeNodes(CONST_APTR tree, CONST_APTR lowKey, CONST_APTR highKey, LONG (*nodeFunc)(APTR userData, CONST_APTR node), CONST_APTR userData)(A0,A1,A2,A3,A4)
+ULONG GetTreeSize(CONST_APTR tree)(A0)
+ULONG GetTreeHeight(CONST_APTR tree)(A0)
+void FlushTree(APTR tree)(A0)
+APTR SetTreeNodeData(CONST_APTR tree, APTR node, CONST_APTR newData)(A0,A1,A2)
+==end
